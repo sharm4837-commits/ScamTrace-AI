@@ -2,3 +2,4 @@ venv/
 __pycache__/
 *.csv
 *.pkl
+!ml_model/chat_dataset.csv

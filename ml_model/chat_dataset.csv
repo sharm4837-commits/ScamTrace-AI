@@ -1,0 +1,522 @@
+message,label,group
+"sir Time illa sis, urgent ah pay pannunga",urgency,58
+"sir Customs fee extra pay pannunga, appo dhaan parcel varum",second_payment,27
+"flash sale ending soon, order now",urgency,53
+"konjam extra amount pay pannunga sis, dispatch panren",second_payment,36
+"Sorry sis, driver leave, naalaikku anupuren!!",no_delivery_excuse,70
+delivery evvalavu naal aagum?,normal,84
+GST bill tharuveengala? 🙏,normal,97
+"இன்னைக்கே பே பண்ணுங்க, ஆஃபர் முடியப்போகுது!!",urgency,44
+sir Order confirm panna 2500 advance anuppunga,advance_payment,4
+"Courier partner change panrom, konjam time aagum!!",no_delivery_excuse,72
+dispatch panna innum 3 days aagum,no_delivery_excuse,79
+Can I see the fabric in a video call?,normal,98
+Pay first then we will send the dress 🙏,advance_payment,7
+"Extra amount pay panunga, release fee irukku",second_payment,22
+ippo order pannina dhaan indha rate,urgency,54
+Order confirm panna 2500 advance anuppunga 🙏,advance_payment,4
+"Delivery date innum confirm aagala, wait pannunga 🙏",no_delivery_excuse,73
+"Payment first, delivery next, COD not available 🙏",advance_payment,19
+"sir Parcel vandhuduchu, dress super ah irukku, thanks",normal,88
+"Sorry late reply, naan office la irundhen 🙏",normal,101
+"cod illa, first pay pannunga apram dress anupuren",advance_payment,0
+"COD available, delivery la pay pannalam 🙏",normal,81
+Cash on delivery irundha order pannuren!!,normal,100
+"Seekiram sollunga, vera customer ketkuranga",urgency,52
+"only prepaid orders, pay now to confirm",advance_payment,18
+"Only prepaid orders, pay now to confirm!!",advance_payment,18
+"sir Good morning, offer details sollunga",normal,92
+"sir Offer 10 minutes la mudiyum, fast pay pannunga",urgency,46
+order confirm panna 2500 advance anuppunga,advance_payment,4
+"only today this price, tomorrow double rate",urgency,51
+bill copy anuppunga please,normal,94
+Dispatch panna innum 3 days aagum,no_delivery_excuse,79
+"thirumba amount send pannunga, adhu refund aagum",second_payment,38
+"sir Naalaikku kandippa dispatch aagum, wait pannunga",no_delivery_excuse,75
+"sir Last offer, only 2 pieces left, hurry",urgency,41
+டிராக்கிங் நம்பர் அப்புறம் அனுப்புறேன் 🙏,no_delivery_excuse,76
+"Dress select pannitingala, ippo advance pay pannunga!!",advance_payment,17
+"sir Stock vandhurum, appo anuppuren, wait pannunga",no_delivery_excuse,78
+"Extra amount pay pannunga, release fee irukku",second_payment,22
+Order confirm panna 2500 advance anuppunga!!,advance_payment,4
+"Only 1 piece left, immediately confirm pannunga!!",urgency,57
+"Good morning, offer details sollunga 🙏",normal,92
+"Payment first, delivery next, COD not available",advance_payment,19
+"sir Courier issue, konjam wait pannunga",no_delivery_excuse,60
+sir Order id enna? status check pannunga,normal,87
+"sir Munnadi pay pannunga, apram dispatch pannuvom",advance_payment,2
+"Pay panna thaan parcel release aagum, innum 2500 venum",second_payment,25
+"urgent sis, today only offer, ippove pay pannunga",urgency,40
+"Munnadi pay panunga, apram dispatch pannuvom",advance_payment,2
+"sir முதல்ல பே பண்ணுங்க, அப்புறம் டிரெஸ் அனுப்புறேன்",advance_payment,5
+Bill copy anuppunga please,normal,94
+"First payment pannunga sis, apram parcel ready pannuvom 🙏",advance_payment,11
+"Immediately pay pannunga, offer mudiyapothu 🙏",urgency,42
+"ok thanks, naan yosichitu solren",normal,85
+"advance payment is compulsory, no cash on delivery",advance_payment,8
+"Insurance amount kattunga, apram dress anuppuren",second_payment,28
+"COD கிடையாது, முன்பணம் கட்டுங்க 🙏",advance_payment,6
+size chart anuppunga please,normal,82
+"Warehouse la stock check pannitu irukkom, wait pannunga 🙏",no_delivery_excuse,63
+"First payment pannunga sis, apram parcel ready pannuvom!!",advance_payment,11
+"Flash sale ending soon, order now",urgency,53
+Second payment pannina than tracking id tharuvom,second_payment,37
+"Extra amount pay pannunga, release fee irukku 🙏",second_payment,22
+"good morning, offer details sollunga",normal,92
+sir மறுபடியும் பே பண்ணா தான் அனுப்புவோம்,second_payment,23
+GST bill tharuveengala?,normal,97
+"Urgent sis, today only offer, ippove pay pannunga!!",urgency,40
+"Stock mudiyudhu, quickly confirm pannunga",urgency,45
+"GST fee kattunga, appo dhaan courier ku kudukkalam!!",second_payment,33
+"Cash on delivery kidayathu, advance pay pannunga",advance_payment,1
+"நல்லா இருக்கு, நாளைக்கு சொல்றேன்",normal,95
+second payment pannina thaan tracking id tharuvom,second_payment,37
+"Delivered yesterday, quality is good, thank you 🙏",normal,99
+"You need to pay again, otherwise we cannot send",second_payment,26
+Second payment pannina thaan tracking id tharuvom,second_payment,37
+"dress select pannitingala, ippo advance pay pannunga",advance_payment,17
+"delivered yesterday, quality is good, thank you",normal,99
+"Again pay pannunga, apram dress anupuren",second_payment,21
+"Parcel delay aagudhu, 2 days wait pannunga!!",no_delivery_excuse,62
+"Last chance, price nalaikku jaasthi aagum",urgency,48
+"insurance amount kattunga, apram dress anupuren",second_payment,28
+"sir Previous payment adjust aagala, thirumba anuppunga",second_payment,29
+"Immediately pay panunga, offer mudiyapothu",urgency,42
+sir Thirumba pay panna thaan anupuvom,second_payment,20
+"Stock mudiyudhu, quickly confirm pannunga 🙏",urgency,45
+verification ku again 2500 anuppunga,second_payment,35
+"Festival rush ah irukku, delivery late aagum!!",no_delivery_excuse,68
+"Again pay pannunga, apram dress anupuren!!",second_payment,21
+"innoru payment pannunga, refund tharuvom nu sollu",second_payment,31
+"sir இன்னைக்கே பே பண்ணுங்க, ஆஃபர் முடியப்போகுது",urgency,44
+"sir Extra amount pay pannunga, release fee irukku",second_payment,22
+"Hurry up, many customers waiting for this piece",urgency,49
+"Lockdown ala courier stop aagiduchu, wait pannunga!!",no_delivery_excuse,66
+Delivery charge ku innoru 2500 anuppunga,second_payment,24
+Pay first then we will send the dress,advance_payment,7
+Thirumba pay panna thaan anupuvom!!,second_payment,20
+"sir System error, tracking id naalaikku tharen",no_delivery_excuse,67
+"Parcel dispatch pannitom, tracking number system la update aagala",no_delivery_excuse,69
+Ippo order pannina dhaan indha rate!!,urgency,54
+"Pay panna thaan parcel release aagum, innum 2500 venum 🙏",second_payment,25
+GPay la advance anuppitu screenshot anuppunga 🙏,advance_payment,9
+"warehouse la stock check pannitu irukkom, wait pannunga",no_delivery_excuse,63
+Order id enna? status check pannunga,normal,87
+"you need to pay again, otherwise we cannot send",second_payment,26
+"Customs fee extra pay pannunga, appo dhaan parcel varum 🙏",second_payment,27
+"No COD, full amount advance mattum!!",advance_payment,3
+"Only prepaid orders, pay now to confirm 🙏",advance_payment,18
+"Customs fee extra pe pannunga, appo dhaan parcel varum",second_payment,27
+"Urgent sis, today only offer, ippove pay pannunga",urgency,40
+Dispatch panna innum 3 days aagum!!,no_delivery_excuse,79
+"parcel dispatch pannitom, tracking number system la update aagala",no_delivery_excuse,69
+Advance pay pannama order process aagaathu!!,advance_payment,15
+"sir Again pay pannunga, apram dress anupuren",second_payment,21
+Pay first then we will send the dress!!,advance_payment,7
+Tracking number innum generate aagala,no_delivery_excuse,64
+"gst fee kattunga, appo dhaan courier ku kudukkalam",second_payment,33
+"COD illa, first pe pannunga apram dress anupuren",advance_payment,0
+"previous payment adjust aagala, thirumba anuppunga",second_payment,29
+"Parcel hold la irukku, release fee pay pannunga",second_payment,30
+"Good morning, offer details sollunga",normal,92
+Pay on delivery option irukka? 🙏,normal,89
+Price evvalavu indha kurta ku?!!,normal,90
+Verification ku again 2500 anuppunga!!,second_payment,35
+"Previous payment adjust aagala, thirumba anuppunga 🙏",second_payment,29
+"Urgent sis, today only offer, ippove pay pannunga 🙏",urgency,40
+"Your parcel is delayed due to courier issue, please wait 🙏",no_delivery_excuse,77
+"sorry sis, driver leave, naalaikku anupuren",no_delivery_excuse,70
+"Cod service illa akka, online pay mattum",advance_payment,12
+"sir Quick ah payment pannunga, offer expire aagudhu",urgency,55
+இன்னைக்கு மட்டும் தான் இந்த விலை!!,urgency,56
+"Stock vandhurum, appo anuppuren, wait pannunga",no_delivery_excuse,78
+"sir Konjam extra amount pay pannunga sis, dispatch panren",second_payment,36
+"Innoru payment pannunga, refund tharuvom nu sollu!!",second_payment,31
+"Dispatch aagala, tracking later anupuren",no_delivery_excuse,61
+"முதல்ல பணம் அனுப்புங்க, அப்புறம் தான் ஆர்டர் போடுவோம்!!",advance_payment,16
+"Insurance amount kattunga, apram dress anupuren",second_payment,28
+"sir Seekiram sollunga, vera customer ketkuranga",urgency,52
+Indha colour la vera design irukka?,normal,86
+"sir GST fee kattunga, appo dhaan courier ku kudukkalam",second_payment,33
+"Naalaikku kandippa dispatch aagum, wait pannunga",no_delivery_excuse,75
+"Cash on delivery kidayathu, advance pay pannunga!!",advance_payment,1
+"time illa sis, urgent ah pay pannunga",urgency,58
+"Only 1 piece left, immediately confirm pannunga",urgency,57
+"sir You need to pay again, otherwise we cannot send",second_payment,26
+"முதல்ல பணம் அனுப்புங்க, அப்புறம் தான் ஆர்டர் போடுவோம்",advance_payment,16
+"Dress packing la irukku, innum anuppala!!",no_delivery_excuse,71
+"Immediately pay pannunga, offer mudiyapothu",urgency,42
+pay on delivery option irukka?,normal,89
+"Konjam extra amount pay pannunga sis, dispatch panren!!",second_payment,36
+"Today only discount, miss pannadheenga 🙏",urgency,43
+sir Pay first then we will send the dress,advance_payment,7
+"Quick ah payment pannunga, offer expire aagudhu",urgency,55
+Exchange panna mudiyuma?!!,normal,93
+"Today only discount, miss pannadheenga",urgency,43
+"Munnaadiye full payment pannanum, COD ellam illa!!",advance_payment,14
+"Konjam extra amount pay pannunga sis, dispatch panren 🙏",second_payment,36
+"Previous payment adjust aagala, thirumba anuppunga",second_payment,29
+"Sorry sis, driver leave, naalaikku anupuren 🙏",no_delivery_excuse,70
+"மீண்டும் பணம் அனுப்புங்க, இல்லனா ஆர்டர் cancel 🙏",second_payment,34
+"System error, tracking id naalaikku tharen 🙏",no_delivery_excuse,67
+"Limited stock, urgent ah order pannunga akka!!",urgency,47
+"sir Last chance, price nalaikku jaasthi aagum",urgency,48
+Size chart anuppunga please,normal,82
+Verification ku again 2500 anuppunga 🙏,second_payment,35
+sir Size chart anuppunga please,normal,82
+"Dispatch aagala, tracking later anupuren 🙏",no_delivery_excuse,61
+"sir Limited stock, urgent ah order pannunga akka",urgency,47
+order id enna? status check pannunga,normal,87
+sir Delivery evvalavu naal aagum?,normal,84
+"Munnadi pay pannunga, apram dispatch pannuvom!!",advance_payment,2
+Delivery evvalavu naal aagum?!!,normal,84
+"parcel delay aagudhu, 2 days wait pannunga",no_delivery_excuse,62
+"sir COD கிடையாது, முன்பணம் கட்டுங்க",advance_payment,6
+"Warehouse la stock check pannitu irukkom, wait pannunga!!",no_delivery_excuse,63
+"System error, tracking id naalaikku tharen",no_delivery_excuse,67
+Return policy enna nu sollunga,normal,83
+"first payment pannunga sis, apram parcel ready pannuvom",advance_payment,11
+sir Booking amount pay pannina thaan order confirm aagum,advance_payment,10
+"நல்லா இருக்கு, நாளைக்கு சொல்றேன் 🙏",normal,95
+"sir Urgent sis, today only offer, ippove pay pannunga",urgency,40
+Second payment pannina thaan tracking id tharuvom 🙏,second_payment,37
+"Quick ah payment pannunga, offer expire aagudhu 🙏",urgency,55
+"sir Parcel delay aagudhu, 2 days wait pannunga",no_delivery_excuse,62
+"Ok thanks, naan yosichitu solren!!",normal,85
+"naalaikku kandippa dispatch aagum, wait pannunga",no_delivery_excuse,75
+"again pay pannunga, apram dress anupuren",second_payment,21
+"கூரியர் பிரச்சனை, கொஞ்சம் வெயிட் பண்ணுங்க 🙏",no_delivery_excuse,65
+"Delivered yesterday, quality is good, thank you",normal,99
+"Sorry late reply, naan office la irundhen!!",normal,101
+"parcel vandhuduchu, dress super ah irukku, thanks",normal,88
+"Offer closing today, dont delay!!",urgency,59
+மறுபடியும் பே பண்ணா தான் அனுப்புவோம்,second_payment,23
+"pay panna thaan parcel release aagum, innum 2500 venum",second_payment,25
+"Only 1 piece left, immediately confirm panunga",urgency,57
+"Only 1 piece left, immediately confirm pannunga 🙏",urgency,57
+"Time illa sis, urgent ah pay pannunga 🙏",urgency,58
+"sir Festival rush ah irukku, delivery late aagum",no_delivery_excuse,68
+"Thirumba amount send pannunga, adhu refund aagum 🙏",second_payment,38
+"COD illa, first pay pannunga apram dress anupuren 🙏",advance_payment,0
+"sir Flash sale ending soon, order now",urgency,53
+"cod service illa akka, online pay mattum",advance_payment,12
+Pay on delivery option irukka?,normal,89
+sir Indha colour la vera design irukka?,normal,86
+please send advance amount to this number to confirm,advance_payment,13
+"Delivery date innum confirm aagala, wait pannunga",no_delivery_excuse,73
+Price evvalavu indha kurta ku? 🙏,normal,90
+"Your parcel is delayed due to courier issue, please wait",no_delivery_excuse,77
+"only 1 piece left, immediately confirm pannunga",urgency,57
+Shop addres enna? direct ah vandhu paakalaam,normal,96
+"Ok thanks, naan yosichitu solren 🙏",normal,85
+Second payment pannina thaan tracking id tharuvom!!,second_payment,37
+"courier partner change panrom, konjam time aagum",no_delivery_excuse,72
+Advance pay pannama order process aagaathu,advance_payment,15
+"Parcel hold la irukku, release fee pay pannunga!!",second_payment,30
+"offer closing today, dont delay",urgency,59
+Booking amount pay pannina thaan order confirm aagum,advance_payment,10
+"last chance, price nalaikku jaasthi aagum",urgency,48
+"munnadi pay pannunga, apram dispatch pannuvom",advance_payment,2
+"Stock mudiyudhu, quickly confirm pannunga!!",urgency,45
+sir Product photos innum konjam anuppunga,normal,91
+"முதல்ல பே பண்ணுங்க, அப்புறம் டிரெஸ் அனுப்புறேன்!!",advance_payment,5
+"Sorry sis, driver leave, naalaikku anupuren",no_delivery_excuse,70
+"server problem, order status theriyala",no_delivery_excuse,74
+"sir Pay panna thaan parcel release aagum, innum 2500 venum",second_payment,25
+"Munnadi pay pannunga, apram dispatch pannuvom",advance_payment,2
+"COD கிடையாது, முன்பணம் கட்டுங்க!!",advance_payment,6
+"parcel hold la irukku, release fee pay pannunga",second_payment,30
+"Festival rush ah irukku, delivery late aagum 🙏",no_delivery_excuse,68
+Thirumba pay panna thaan anupuvom 🙏,second_payment,20
+tracking number innum generate aagala,no_delivery_excuse,64
+"முதல்ல பணம் அனுப்புங்க, அப்புறம் தான் ஆர்டர் போடுவோம் 🙏",advance_payment,16
+"Dress packing la irukku, innum anuppala",no_delivery_excuse,71
+product photos innum konjam anuppunga,normal,91
+"Parcel dispatch pannitom, tracking number system la update aagala 🙏",no_delivery_excuse,69
+sir இன்னைக்கு மட்டும் தான் இந்த விலை,urgency,56
+"sir Server problem, order status theriyala",no_delivery_excuse,74
+"No COD, full amount advance mattum",advance_payment,3
+Booking amount pe pannina thaan order confirm aagum,advance_payment,10
+"dress packing la irukku, innum anuppala",no_delivery_excuse,71
+"Offer closing today, dont delay 🙏",urgency,59
+"system error, tracking id naalaikku tharen",no_delivery_excuse,67
+இன்னைக்கு மட்டும் தான் இந்த விலை 🙏,urgency,56
+Delivery evvalavu naal aagum?,normal,84
+Order confirm panna 2500 advance anuppunga,advance_payment,4
+"sir Parcel hold la irukku, release fee pay pannunga",second_payment,30
+"sir COD illa, first pay pannunga apram dress anupuren",advance_payment,0
+Product photos innum konjam anuppunga,normal,91
+Please send advance amount to this number to confirm,advance_payment,13
+"no cod, full amount advance mattum",advance_payment,3
+"Parcel delay aagudhu, 2 days wait pannunga",no_delivery_excuse,62
+exchange panna mudiyuma?,normal,93
+GPay la advance anuppitu screenshot anuppunga,advance_payment,9
+"Parcel vandhuduchu, dress super ah irukku, thanks 🙏",normal,88
+pay the remaining fee to receive your parcel,second_payment,39
+"lockdown ala courier stop aagiduchu, wait pannunga",no_delivery_excuse,66
+"customs fee extra pay pannunga, appo dhaan parcel varum",second_payment,27
+"sir Advance payment is compulsory, no cash on delivery",advance_payment,8
+"sir Innoru payment pannunga, refund tharuvom nu sollu",second_payment,31
+"Last chance, price nalaikku jaasthi aagum 🙏",urgency,48
+"Sorry sis, driver leave, naalaikku anuppuren",no_delivery_excuse,70
+sir Pay the remaining fee to receive your parcel,second_payment,39
+"Parcel delay aagudhu, 2 days wait pannunga 🙏",no_delivery_excuse,62
+"Last offer, only 2 pieces left, hurry 🙏",urgency,41
+Cash on delivery irundha order pannuren 🙏,normal,100
+"You need to pay again, otherwise we cannot send!!",second_payment,26
+"sir Dress select pannitingala, ippo advance pay pannunga",advance_payment,17
+"No COD, full amount advance mattum 🙏",advance_payment,3
+"You need to pay again, otherwise we cannot send 🙏",second_payment,26
+"Pay panna than parcel release aagum, innum 2500 venum",second_payment,25
+Return policy enna nu sollunga 🙏,normal,83
+Booking amount pay pannina thaan order confirm aagum!!,advance_payment,10
+"Extra amount pay pannunga, release fee irukku!!",second_payment,22
+"First payment pannunga sis, apram parcel ready pannuvom",advance_payment,11
+Pay on delivery option irukka?!!,normal,89
+Tracking number innum generate aagala 🙏,no_delivery_excuse,64
+"sir Insurance amount kattunga, apram dress anupuren",second_payment,28
+"stock vandhurum, appo anuppuren, wait pannunga",no_delivery_excuse,78
+pay once more and we will dispatch immediately,second_payment,32
+sir Second payment pannina thaan tracking id tharuvom,second_payment,37
+Ippo order pannina dhaan indha rate 🙏,urgency,54
+Delivery evvalavu naal aagum? 🙏,normal,84
+"Server problem, order status theriyala",no_delivery_excuse,74
+இன்னைக்கு மட்டும் தான் இந்த விலை,urgency,56
+"Good morning, offer details sollunga!!",normal,92
+"COD available, delivery la pay pannalam",normal,81
+gpay la advance anuppitu screenshot anuppunga,advance_payment,9
+"Innoru payment pannunga, refund tharuvom nu sollu",second_payment,31
+"நல்லா இருக்கு, நாளைக்கு சொல்றேன்!!",normal,95
+sir Price evvalavu indha kurta ku?,normal,90
+"delivery date innum confirm aagala, wait pannunga",no_delivery_excuse,73
+"GST fee kattunga, appo dhaan courier ku kudukkalam",second_payment,33
+Pay the remaining fee to receive your parcel 🙏,second_payment,39
+"Ippove decide pannunga, apram stock irukkaadhu 🙏",urgency,50
+"Immediately pay pannunga, offer mudiyapothu!!",urgency,42
+sir Advance pay pannama order process aagaathu,advance_payment,15
+Can I see the fabric in a video call? 🙏,normal,98
+Advance pe pannama order process aagaathu,advance_payment,15
+"Limited stock, urgent ah order pannunga akka ji",urgency,47
+Pay the remaining fee to receive your parcel,second_payment,39
+GPay la advance anuppitu screenshot anuppunga!!,advance_payment,9
+Product photos innum konjam anuppunga 🙏,normal,91
+"Offer 10 minutes la mudiyum, fast pay pannunga",urgency,46
+Price evvalavu indha kurta ku?,normal,90
+sir Delivery charge ku innoru 2500 anuppunga,second_payment,24
+"Munnaadiye full payment pannanum, COD ellam illa",advance_payment,14
+"Konjam extra amount pay pannunga sis, dispatch panren",second_payment,36
+"sir COD available, delivery la pay pannalam",normal,81
+"Dispatch aagala, tracking later anupuren!!",no_delivery_excuse,61
+"Previous payment adjust aagala, thirumba anuppunga!!",second_payment,29
+sir டிராக்கிங் நம்பர் அப்புறம் அனுப்புறேன்,no_delivery_excuse,76
+"Hi, indha dress la M size irukka? 🙏",normal,80
+"immediately pay pannunga, offer mudiyapothu",urgency,42
+டிராக்கிங் நம்பர் அப்புறம் அனுப்புறேன்,no_delivery_excuse,76
+pay first then we will send the dress,advance_payment,7
+"Parcel hold la irukku, release fee pay pannunga 🙏",second_payment,30
+Order id enna? status check pannunga 🙏,normal,87
+"Thirumba amount send pannunga, adhu refund aagum!!",second_payment,38
+"First payment panunga sis, apram parcel ready pannuvom",advance_payment,11
+"Last offer, only 2 pieces left, hurry",urgency,41
+Please send advance amount to this number to confirm!!,advance_payment,13
+"இன்னைக்கே பே பண்ணுங்க, ஆஃபர் முடியப்போகுது",urgency,44
+Thirumba pay panna thaan anupuvom,second_payment,20
+"festival rush ah irukku, delivery late aagum",no_delivery_excuse,68
+sir GST bill tharuveengala?,normal,97
+sir Cash on delivery irundha order pannuren,normal,100
+delivery charge ku innoru 2500 anuppunga,second_payment,24
+"sir Lockdown ala courier stop aagiduchu, wait pannunga",no_delivery_excuse,66
+indha colour la vera design irukka?,normal,86
+"Seekiram sollunga, vera customer ketkuranga 🙏",urgency,52
+"Ippove decide pannunga, apram stock irukkaadhu",urgency,50
+"Lockdown ala courier stop aagiduchu, wait pannunga 🙏",no_delivery_excuse,66
+"System error, tracking id naalaikku tharen!!",no_delivery_excuse,67
+Indha colour la vera design irukka?!!,normal,86
+"Ippove decide pannunga, apram stock irukkaadhu!!",urgency,50
+"Courier issue, konjam wait pannunga",no_delivery_excuse,60
+"Hurry up, many customers waiting for this piece 🙏",urgency,49
+"cod available, delivery la pay pannalam",normal,81
+"Parcel dispatch pannitom, tracking number system la update aagala!!",no_delivery_excuse,69
+"Today only discount, miss pannadheenga!!",urgency,43
+"cod கிடையாது, முன்பணம் கட்டுங்க",advance_payment,6
+"your parcel is delayed due to courier issue, please wait",no_delivery_excuse,77
+"Quick ah payment pannunga, offer expire aagudhu!!",urgency,55
+"இன்னைக்கே பே பண்ணுங்க, ஆஃபர் முடியப்போகுது 🙏",urgency,44
+"sir Hurry up, many customers waiting for this piece",urgency,49
+sir GPay la advance anuppitu screenshot anuppunga,advance_payment,9
+"sir No COD, full amount advance mattum",advance_payment,3
+"Customs fee extra pay pannunga, appo dhaan parcel varum",second_payment,27
+"sir Only prepaid orders, pay now to confirm",advance_payment,18
+Delivery charge ku innoru 2500 anuppunga!!,second_payment,24
+"முதல்ல பே பண்ணுங்க, அப்புறம் டிரெஸ் அனுப்புறேன் 🙏",advance_payment,5
+"quick ah payment pannunga, offer expire aagudhu",urgency,55
+Booking amount pay pannina thaan order confirm aagum 🙏,advance_payment,10
+price evvalavu indha kurta ku?,normal,90
+"sir Parcel dispatch pannitom, tracking number system la update aagala",no_delivery_excuse,69
+"seekiram sollunga, vera customer ketkuranga",urgency,52
+"sir நல்லா இருக்கு, நாளைக்கு சொல்றேன்",normal,95
+"Festival rush ah irukku, delivery late aagum",no_delivery_excuse,68
+"Naalaikku kandippa dispatch aagum, wait pannunga 🙏",no_delivery_excuse,75
+Indha colour la vera design irukka? 🙏,normal,86
+sir Ippo order pannina dhaan indha rate,urgency,54
+Order id enna? status check pannunga!!,normal,87
+"dispatch aagala, tracking later anupuren",no_delivery_excuse,61
+can i see the fabric in a video call?,normal,98
+sir Please send advance amount to this number to confirm,advance_payment,13
+"Dress select pannitingala, ippo advance pay pannunga",advance_payment,17
+"Munnaadiye full payment pannanum, COD ellam illa 🙏",advance_payment,14
+"COD illa, first pay pannunga apram dress anupuren!!",advance_payment,0
+"courier issue, konjam wait pannunga",no_delivery_excuse,60
+"Sorry late reply, naan office la irundhen",normal,101
+"today only discount, miss pannadheenga",urgency,43
+"Cash on delivery kidayathu, advance pay pannunga 🙏",advance_payment,1
+"ippove decide pannunga, apram stock irukkaadhu",urgency,50
+"Only today this price, tomorrow double rate 🙏",urgency,51
+Size chart anuppunga please!!,normal,82
+"sir Delivered yesterday, quality is good, thank you",normal,99
+"Cod service illa akka, online pay mattum 🙏",advance_payment,12
+டிராக்கிங் நம்பர் அப்புறம் அனுப்புறேன்!!,no_delivery_excuse,76
+"Last offer, only 2 pieces left, hurry!!",urgency,41
+"sir Ippove decide pannunga, apram stock irukkaadhu",urgency,50
+"sir Only 1 piece left, immediately confirm pannunga",urgency,57
+"Lockdown ala courier stop aagiduchu, wait pannunga",no_delivery_excuse,66
+"stock mudiyudhu, quickly confirm pannunga",urgency,45
+"sir மீண்டும் பணம் அனுப்புங்க, இல்லனா ஆர்டர் cancel",second_payment,34
+Shop address enna? direct ah vandhu paakalaam 🙏,normal,96
+"COD கிடையாது, முன்பணம் கட்டுங்க",advance_payment,6
+"Parcel vandhuduchu, dress super ah irukku, thanks!!",normal,88
+"last offer, only 2 pieces left, hurry",urgency,41
+"Flash sale ending soon, order now 🙏",urgency,53
+sir Exchange panna mudiyuma?,normal,93
+"Innoru payment pannunga, refund tharuvom nu sollu 🙏",second_payment,31
+"Time illa sis, urgent ah pay pannunga",urgency,58
+"Naalaikku kandippa dispatch aagum, wait panunga",no_delivery_excuse,75
+மறுபடியும் பே பண்ணா தான் அனுப்புவோம் 🙏,second_payment,23
+"hurry up, many customers waiting for this piece",urgency,49
+"Insurance amount kattunga, apram dress anupuren!!",second_payment,28
+"Delivered yesterday, quality is good, thank you!!",normal,99
+Delivery charge ku innoru 2500 anuppunga 🙏,second_payment,24
+Size chart anuppunga please 🙏,normal,82
+Thirumba pe panna thaan anupuvom,second_payment,20
+Exchange panna mudiyuma? 🙏,normal,93
+"sir Ok thanks, naan yosichitu solren",normal,85
+Please send advance amount to this number to confirm 🙏,advance_payment,13
+"Server problem, order status theriyala!!",no_delivery_excuse,74
+"sir Only today this price, tomorrow double rate",urgency,51
+Product photos innum konjam anuppunga!!,normal,91
+Tracking number innum generate aagala!!,no_delivery_excuse,64
+Return policy enna nu sollunga!!,normal,83
+"cash on delivery kidayathu, advance pay pannunga",advance_payment,1
+"sir Cash on delivery kidayathu, advance pay pannunga",advance_payment,1
+"sir Cod service illa akka, online pay mattum",advance_payment,12
+Shop address enna? direct ah vandhu paakalaam!!,normal,96
+Ippo order pannina dhaan indha rate,urgency,54
+advance pay pannama order process aagaathu,advance_payment,15
+"மீண்டும் பணம் அனுப்புங்க, இல்லனா ஆர்டர் cancel!!",second_payment,34
+"கூரியர் பிரச்சனை, கொஞ்சம் வெயிட் பண்ணுங்க!!",no_delivery_excuse,65
+"Offer 10 minutes la mudiyum, fast pay pannunga 🙏",urgency,46
+"sorry late reply, naan office la irundhen",normal,101
+Can I see the fabric in a video call?!!,normal,98
+"munnaadiye full payment pannanum, cod ellam illa",advance_payment,14
+"கூரியர் பிரச்சனை, கொஞ்சம் வெயிட் பண்ணுங்க",no_delivery_excuse,65
+gst bill tharuveengala?,normal,97
+"Stock mudiyudhu, quickly confirm panunga",urgency,45
+"Time illa sis, urgent ah pay pannunga!!",urgency,58
+"sir Munnaadiye full payment pannanum, COD ellam illa",advance_payment,14
+Bill copy anuppunga please 🙏,normal,94
+"Cod service illa akka, online pay mattum!!",advance_payment,12
+"sir முதல்ல பணம் அனுப்புங்க, அப்புறம் தான் ஆர்டர் போடுவோம்",advance_payment,16
+Advance pay pannama order process aagaathu 🙏,advance_payment,15
+"Courier partner change panrom, konjam time aagum",no_delivery_excuse,72
+"Parcel vandhuduchu, dress super ah irukku, thanks",normal,88
+"sir Delivery date innum confirm aagala, wait pannunga",no_delivery_excuse,73
+sir Shop address enna? direct ah vandhu paakalaam,normal,96
+"sir Stock mudiyudhu, quickly confirm pannunga",urgency,45
+"sir Thirumba amount send pannunga, adhu refund aagum",second_payment,38
+"Dress packing la irukku, innum anuppala 🙏",no_delivery_excuse,71
+sir Dispatch panna innum 3 days aagum,no_delivery_excuse,79
+"Advance payment is compulsory, no cash on delivery 🙏",advance_payment,8
+Pay once more and we will dispatch immediately!!,second_payment,32
+sir Can I see the fabric in a video call?,normal,98
+Bill copy anuppunga please!!,normal,94
+"sir Immediately pay pannunga, offer mudiyapothu",urgency,42
+"Dress select pannitingala, ippo advance pay pannunga 🙏",advance_payment,17
+"Limited stock, urgent ah order pannunga akka",urgency,47
+Shop address enna? direct ah vandhu paakalaam,normal,96
+"Server problem, order status theriyala 🙏",no_delivery_excuse,74
+cash on delivery irundha order pannuren,normal,100
+"sir Your parcel is delayed due to courier issue, please wait",no_delivery_excuse,77
+"Thirumba amount send pannunga, adhu refund aagum",second_payment,38
+"sir First payment pannunga sis, apram parcel ready pannuvom",advance_payment,11
+"sir கூரியர் பிரச்சனை, கொஞ்சம் வெயிட் பண்ணுங்க",no_delivery_excuse,65
+return policy enna nu sollunga,normal,83
+"Advance payment is compulsory, no cash on delivery!!",advance_payment,8
+"sir Warehouse la stock check pannitu irukkom, wait pannunga",no_delivery_excuse,63
+Dispatch panna innum 3 days aagum 🙏,no_delivery_excuse,79
+Exchange panna mudiyuma?,normal,93
+sir Tracking number innum generate aagala,no_delivery_excuse,64
+"limited stock, urgent ah order pannunga akka",urgency,47
+"COD illa, first pay pannunga apram dress anupuren",advance_payment,0
+sir Return policy enna nu sollunga,normal,83
+"Courier issue, konjam wait pannunga!!",no_delivery_excuse,60
+sir Pay on delivery option irukka?,normal,89
+"sir Dispatch aagala, tracking later anupuren",no_delivery_excuse,61
+"Limited stock, urgent ah order pannunga akka 🙏",urgency,47
+thirumba pay panna thaan anupuvom,second_payment,20
+sir Pay once more and we will dispatch immediately,second_payment,32
+"Payment first, delivery next, COD not available!!",advance_payment,19
+"offer 10 minutes la mudiyum, fast pay pannunga",urgency,46
+shop address enna? direct ah vandhu paakalaam,normal,96
+booking amount pay pannina thaan order confirm aagum,advance_payment,10
+"Again pay pannunga, apram dress anupuren 🙏",second_payment,21
+"Advance payment is compulsory, no cash on delivery",advance_payment,8
+sir Verification ku again 2500 anuppunga,second_payment,35
+"மீண்டும் பணம் அனுப்புங்க, இல்லனா ஆர்டர் cancel",second_payment,34
+"sir Sorry late reply, naan office la irundhen",normal,101
+"Hi, indha dress la M size irukka?!!",normal,80
+Cash on delivery irundha order pannuren,normal,100
+"GST fee kattunga, appo dhaan courier ku kudukkalam 🙏",second_payment,33
+"sir Offer closing today, dont delay",urgency,59
+"Festival rush ah iruku, delivery late aagum",no_delivery_excuse,68
+GST bill tharuveengala?!!,normal,97
+"Pay panna thaan parcel release aagum, innum 2500 venum!!",second_payment,25
+"Offer 10 minutes la mudiyum, fast pay pannunga!!",urgency,46
+"Customs fee extra pay pannunga, appo dhaan parcel varum!!",second_payment,27
+"Stock vandhurum, appo anuppuren, wait pannunga 🙏",no_delivery_excuse,78
+sir Bill copy anuppunga please,normal,94
+"Munnadi pay pannunga, apram dispatch pannuvom 🙏",advance_payment,2
+"Courier partner change panrom, konjam time aagum 🙏",no_delivery_excuse,72
+Verification ku again 2500 anuppunga,second_payment,35
+"Last chance, price nalaikku jaasthi aagum!!",urgency,48
+"Only today this price, tomorrow double rate",urgency,51
+"sir Payment first, delivery next, COD not available",advance_payment,19
+"extra amount pay pannunga, release fee irukku",second_payment,22
+"Hi, indha dress la M size irukka?",normal,80
+"Delivery date innum confirm aagala, wait pannunga!!",no_delivery_excuse,73
+Pay the remaining fee to receive your parcel!!,second_payment,39
+"COD available, delivery la pay pannalam!!",normal,81
+மறுபடியும் பே பண்ணா தான் அனுப்புவோம்!!,second_payment,23
+"hi, indha dress la m size irukka?",normal,80
+"payment first, delivery next, cod not available",advance_payment,19
+"Ok thanks, naan yosichitu solren",normal,85
+"Naalaikku kandippa dispatch aagum, wait pannunga!!",no_delivery_excuse,75
+"Stock vandhurum, appo anuppuren, wait pannunga!!",no_delivery_excuse,78
+"sir Hi, indha dress la M size irukka?",normal,80
+"Courier issue, konjam wait pannunga 🙏",no_delivery_excuse,60
+"Again pe pannunga, apram dres anupuren",second_payment,21
+"Warehouse la stock check pannitu irukkom, wait pannunga",no_delivery_excuse,63
+Pay once more and we will dispatch immediately,second_payment,32
+"Hurry up, many customers waiting for this piece!!",urgency,49
+"Your parcel is delayed due to courier issue, please wait!!",no_delivery_excuse,77
+"Flash sale ending soon, order now!!",urgency,53
+"Seekiram sollunga, vera customer ketkuranga!!",urgency,52
+"sir Today only discount, miss pannadheenga",urgency,43
+"sir Sorry sis, driver leave, naalaikku anupuren",no_delivery_excuse,70
+Pay once more and we will dispatch immediately 🙏,second_payment,32
+"sir Courier partner change panrom, konjam time aagum",no_delivery_excuse,72
+"Only today this price, tomorrow double rate!!",urgency,51
+"Only prepaid orders, pay now to confirm",advance_payment,18
+"Offer closing today, dont delay",urgency,59
+"முதல்ல பே பண்ணுங்க, அப்புறம் டிரெஸ் அனுப்புறேன்",advance_payment,5
+"Insurance amount kattunga, apram dress anupuren 🙏",second_payment,28
+"sir Dress packing la irukku, innum anuppala",no_delivery_excuse,71
