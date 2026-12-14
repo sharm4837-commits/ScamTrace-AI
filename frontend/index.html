@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1d5c">
+<title>ScamTrace AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;700;800&family=Mukta+Malar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1b1d5c;      /* deep indigo */
+    --night-2: #2a2d86;
+    --turmeric: #f5b700;   /* highlight */
+    --chili: #d62839;      /* danger */
+    --amber: #e8871e;      /* warning */
+    --jade: #17996f;       /* safe */
+    --ink: #1c1d3a;
+    --muted: #5d6080;
+    --paper: #f4f3fb;
+    --card: #ffffff;
+    --line: #dcdcec;
+    --display: "Baloo Thambi 2", "Nirmala UI", "Latha", system-ui, sans-serif;
+    --body: "Mukta Malar", "Nirmala UI", "Latha", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; padding-bottom: env(safe-area-inset-bottom); }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
+  :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* top bar */
+  .bar { background: var(--night); color: #fff; padding: calc(10px + env(safe-area-inset-top)) 18px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 20px; }
+  .brand b { color: var(--turmeric); }
+  .bar-actions { display: flex; gap: 8px; align-items: center; }
+  .chip { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.45); border-radius: 999px; padding: 4px 14px; font: 600 14px var(--body); cursor: pointer; }
+  .chip:hover { border-color: var(--turmeric); }
+  .chip.on { background: var(--turmeric); color: var(--night); border-color: var(--turmeric); }
+
+  /* hero */
+  .hero { background: var(--night); color: #fff; padding: 22px 18px 74px; }
+  .hero-in { max-width: 1040px; margin: 0 auto; }
+  .hero h1 { font-size: clamp(28px, 6vw, 46px); font-weight: 800; max-width: 17em; }
+  .hero p { color: #c9cbf2; margin: 10px 0 0; max-width: 34em; }
+
+  .quickbar { display: flex; gap: 10px; margin-top: 18px; max-width: 560px; flex-wrap: wrap; }
+  .quickbar input { flex: 1 1 260px; padding: 14px 16px; border-radius: 10px; border: 0; font: inherit; font-size: 16px; }
+  .quickbar button { padding: 14px 22px; border-radius: 10px; border: 0; background: var(--turmeric); color: var(--night); font: 700 16px var(--body); cursor: pointer; white-space: nowrap; }
+  main { max-width: 1040px; margin: -52px auto 40px; padding: 0 14px; display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { main { grid-template-columns: 420px 1fr; align-items: start; } .span2 { grid-column: 1 / -1; } }
+  .card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 6px 24px rgba(27,29,92,.10); }
+  .card h2 { font-size: 22px; margin-bottom: 10px; }
+
+  label.f { display: block; font-weight: 700; margin: 14px 0 6px; }
+  .hint { color: var(--muted); font-size: 14px; font-weight: 400; }
+  input[type=text], input[type=email], input[type=password], textarea {
+    width: 100%; padding: 12px 14px; font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 10px;
+  }
+  input:focus, textarea:focus { border-color: var(--night-2); }
+  textarea { min-height: 110px; resize: vertical; }
+
+  .checks { display: grid; gap: 4px; }
+  .checks label { display: flex; gap: 12px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
+  .checks label:has(input:checked) { background: #fff6dd; border-color: var(--turmeric); }
+  .checks input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--night-2); flex: none; }
+  .checks small { display: block; color: var(--muted); font-size: 14px; }
+
+  .btn { font: 700 17px var(--body); border: 0; border-radius: 12px; padding: 14px 20px; cursor: pointer; background: var(--turmeric); color: var(--night); width: 100%; margin-top: 16px; }
+  .btn:hover { filter: brightness(.96); }
+  .btn:disabled { opacity: .65; cursor: wait; }
+  .btn.ghost { background: transparent; color: var(--night-2); border: 2px solid var(--night-2); margin-top: 10px; }
+  .btn.sm { width: auto; padding: 8px 16px; font-size: 15px; margin-top: 0; }
+  .msg { min-height: 22px; margin-top: 10px; font-size: 15px; color: var(--chili); }
+
+  /* verdict stamp */
+  .verdict { border-radius: 14px; padding: 18px 20px; color: #fff; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+  .verdict.Low { background: var(--jade); } .verdict.Medium { background: var(--amber); } .verdict.High { background: var(--chili); }
+  .verdict .score { font-family: var(--display); font-size: 64px; font-weight: 800; line-height: 1; grid-row: span 2; }
+  .verdict .score small { font-size: 22px; opacity: .8; }
+  .verdict .head { font-family: var(--display); font-size: 28px; font-weight: 800; line-height: 1.1; }
+  .verdict .sub { opacity: .95; font-size: 16px; }
+  .mini { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .mini span { background: var(--paper); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
+
+  /* the signature element: scam journey */
+  .journey { list-style: none; margin: 14px 0 0; padding: 0; position: relative; }
+  .journey::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 4px; background: var(--line); border-radius: 2px; }
+  .node { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 12px; padding: 8px 0; }
+  .dot { z-index: 1; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 20px; background: #fff; border: 4px solid var(--line); color: var(--muted); transition: background .3s, border-color .3s, color .3s; }
+  .node h3 { font-size: 18px; }
+  .node p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+  .node.ok .dot { background: var(--jade); border-color: var(--jade); color: #fff; }
+  .node.warn .dot { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .node.danger .dot { background: var(--chili); border-color: var(--chili); color: #fff; }
+  .node.danger h3 { color: var(--chili); }
+  .node.warn h3 { color: #a85d0a; }
+  .journey.play .node { animation: lit .45s ease both; animation-delay: calc(var(--i) * 170ms); }
+  @keyframes lit { from { opacity: .15; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .journey.play .node { animation: none; } html { scroll-behavior: auto; } }
+
+  ul.why { margin: 8px 0 0; padding-left: 22px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .sos { border-left: 8px solid var(--chili); background: #fff3f4; }
+  .sos a { color: var(--chili); font-weight: 700; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  td.url { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .Low-t { color: var(--jade); font-weight: 700; } .Medium-t { color: #a85d0a; font-weight: 700; } .High-t { color: var(--chili); font-weight: 700; }
+
+  .grid2 { display: grid; gap: 0 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  select { width: 100%; padding: 12px 14px; font: inherit; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  input[type=number], input[type=date] { width: 100%; padding: 12px 14px; font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 10px; }
+  .steps { padding-left: 22px; margin: 8px 0 0; }
+  .steps li { margin: 6px 0; }
+  .cmp { border-top: 1px solid var(--line); padding: 12px 0; display: grid; gap: 8px; }
+  .cmp .top { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; font-weight: 700; }
+  .cmp .ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .cmp .ctl select, .cmp .ctl input { width: auto; flex: 1 1 160px; padding: 8px 10px; }
+  .okmsg { color: var(--jade); font-weight: 700; }
+  .community { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #fff3cd; border: 1px solid #f0c040; font-size: 14px; }
+  .community.high { background: #fde2e2; border-color: var(--chili); }
+  .esc { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+  .esc h3 { font-size: 16px; margin: 10px 0 4px; }
+  .esc ul { margin: 4px 0; padding-left: 20px; }
+  .esc .badge { display: inline-block; background: var(--paper); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; margin-left: 8px; }
+  dialog { border: 0; border-radius: 14px; padding: 22px; width: min(420px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(27,29,92,.6); }
+  dialog .row .btn { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="brand">Scam<b>Trace</b> AI</div>
+  <div class="bar-actions">
+    <button class="chip" id="langBtn" aria-label="Switch language">தமிழ்</button>
+    <button class="chip" id="authBtn" data-i18n="login">Login</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1 data-i18n="heroTitle">Paste the link. Paste the chat. See where the scam is.</h1>
+    <p data-i18n="heroSub">Most online shopping scams follow the same six steps. We show you which steps your seller has already taken, before you pay.</p>
+    <form class="quickbar" id="quickForm">
+      <input type="text" id="quickUrl" inputmode="url" autocomplete="off" data-i18n-ph="quickPh" placeholder="Paste a shopping link to get an instant risk score">
+      <button type="submit" data-i18n="quickBtn">Check now</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="formTitle">
+    <h2 id="formTitle" data-i18n="formTitle">Your case</h2>
+
+    <label class="f" for="url" data-i18n="linkLabel">Shopping link</label>
+    <input type="text" id="url" inputmode="url" autocomplete="off" placeholder="http://example-dress-sale.top/shop">
+
+    <label class="f" data-i18n="sellerLabel">What did the seller do?</label>
+    <div class="checks" id="checks"></div>
+
+    <label class="f" for="contact" data-i18n="contactLabel">Seller WhatsApp number or UPI ID <span class="hint" data-i18n="optional">(optional)</span></label>
+    <input type="text" id="contact" autocomplete="off">
+
+    <label class="f" for="chat"><span data-i18n="chatLabel">WhatsApp chat</span> <span class="hint" data-i18n="chatHint">(one message per line)</span></label>
+    <textarea id="chat" data-i18n-ph="chatPh" placeholder="COD illa, first pay pannunga"></textarea>
+    <p class="hint" data-i18n="privacy">Remove phone numbers and UPI IDs before pasting.</p>
+
+    <button class="btn" id="btnCheck" data-i18n="check">Check before I pay</button>
+    <button class="btn ghost" id="btnSample" data-i18n="sample">Try the sample case</button>
+    <div class="msg" id="checkMsg" role="status"></div>
+  </section>
+
+  <div style="display:grid;gap:18px" id="rightCol">
+    <section class="card" id="resultCard" aria-live="polite">
+      <div id="verdict" hidden></div>
+      <div id="mini" class="mini"></div>
+      <div id="community" hidden></div>
+      <h2 style="margin-top:18px" data-i18n="journeyTitle">The scam journey</h2>
+      <p class="hint" id="journeyHint" data-i18n="journeyHint">Run a check and each step lights up.</p>
+      <ol class="journey" id="journey"></ol>
+      <div id="whyWrap" hidden>
+        <h2 style="margin-top:18px;font-size:19px" data-i18n="why">Why this score</h2>
+        <ul class="why" id="why"></ul>
+      </div>
+      <div class="row" id="shareRow" hidden>
+        <button class="btn sm" id="btnShare" data-i18n="share">Share warning on WhatsApp</button>
+      </div>
+      <p class="note" id="savedNote"></p>
+      <p class="note" data-i18n="disclaimer">This is a risk estimate, not proof. We never accuse anyone of fraud.</p>
+    </section>
+
+    <section class="card sos">
+      <h2 data-i18n="sosTitle">Already paid?</h2>
+      <p data-i18n-html="sosBody">Act fast. Call <a href="tel:1930">1930</a> now, then report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. Keep screenshots, the UTR number and the chat. Do not pay again.</p>
+    </section>
+  </div>
+
+  <section class="card span2" id="complaintCard" hidden>
+    <h2 data-i18n="cTitle">Prepare a complaint</h2>
+    <p data-i18n="cIntro">Fill in what happened. We prepare a complaint summary (PDF) you can attach when you report at cybercrime.gov.in and to your bank. We cannot file it for you: the portal only accepts reports from the victim.</p>
+    <div class="grid2">
+      <div><label class="f" for="cName" data-i18n="cName">Your name</label><input type="text" id="cName"></div>
+      <div><label class="f" for="cUrl" data-i18n="cUrl">Website link</label><input type="text" id="cUrl"></div>
+      <div><label class="f" for="cContact" data-i18n="cContact">Seller WhatsApp number or UPI ID</label><input type="text" id="cContact"></div>
+      <div><label class="f" for="cAmount" data-i18n="cAmount">Total amount lost (INR)</label><input type="number" id="cAmount" min="0" inputmode="decimal"></div>
+      <div><label class="f" for="cDate" data-i18n="cDate">Date of payment</label><input type="date" id="cDate"></div>
+      <div><label class="f" for="cApp" data-i18n="cApp">Payment app / bank</label>
+        <select id="cApp"><option>GPay</option><option>PhonePe</option><option>Paytm</option><option>Bank transfer</option><option>Other</option></select></div>
+      <div><label class="f" for="cUtr" data-i18n="cUtr">UTR / transaction ID</label><input type="text" id="cUtr"></div>
+    </div>
+    <label class="f" for="cDesc" data-i18n="cDesc">What happened</label>
+    <textarea id="cDesc" style="min-height:130px"></textarea>
+    <button class="btn" id="btnComplaint" data-i18n="cSave">Save complaint and get PDF</button>
+    <div class="msg" id="cMsg" role="status"></div>
+
+    <h2 style="margin-top:22px;font-size:19px" data-i18n="cHow">How to file it officially</h2>
+    <ol class="steps" data-i18n-html="cSteps"></ol>
+
+    <div id="escWrap"></div>
+
+    <h2 style="margin-top:22px;font-size:19px" data-i18n="cMine">Your complaints</h2>
+    <div id="cList"></div>
+  </section>
+
+  <section class="card span2" id="historyCard" hidden>
+    <h2 data-i18n="historyTitle">Your recent checks</h2>
+    <div id="historyBody"></div>
+  </section>
+</main>
+
+<dialog id="authDlg">
+  <h2 data-i18n="loginTitle">Login or register</h2>
+  <label class="f" for="name" data-i18n="name">Name</label>
+  <input type="text" id="name" autocomplete="name">
+  <label class="f" for="email">Email</label>
+  <input type="email" id="email" autocomplete="email">
+  <label class="f" for="password" data-i18n="password">Password (min 6 characters)</label>
+  <input type="password" id="password" autocomplete="current-password">
+  <div class="msg" id="authMsg" role="status"></div>
+  <div class="row">
+    <button class="btn sm" id="btnLogin" data-i18n="login">Login</button>
+    <button class="btn sm ghost" id="btnRegister" data-i18n="register">Register</button>
+    <button class="btn sm ghost" id="btnClose" data-i18n="close">Close</button>
+  </div>
+  <p class="hint" data-i18n="loginHint">Login is optional. It saves your checks to a private history.</p>
+</dialog>
+
+<script>
+const API = "http://127.0.0.1:5000";
+let token = null, userName = "", lang = "en", last = null;
+try { token = localStorage.getItem("st_token"); userName = localStorage.getItem("st_name") || ""; lang = localStorage.getItem("st_lang") || "en"; } catch (e) {}
+
+const T = {
+  en: {
+    login: "Login", logout: "Logout", register: "Register", close: "Close", name: "Name", password: "Password (min 6 characters)",
+    loginTitle: "Login or register", loginHint: "Login is optional. It saves your checks to a private history.",
+    heroTitle: "Paste the link. Paste the chat. See where the scam is.",
+    heroSub: "Most online shopping scams follow the same six steps. We show you which steps your seller has already taken, before you pay.",
+    formTitle: "Your case", linkLabel: "Shopping link", sellerLabel: "What did the seller do?",
+    chatLabel: "WhatsApp chat", chatHint: "(one message per line)", chatPh: "COD illa, first pay pannunga",
+    privacy: "Remove phone numbers and UPI IDs before pasting.",
+    check: "Check before I pay", checking: "Checking...", sample: "Try the sample case",
+    journeyTitle: "The scam journey", journeyHint: "Run a check and each step lights up.",
+    why: "Why this score", share: "Share warning on WhatsApp",
+    disclaimer: "This is a risk estimate, not proof. We never accuse anyone of fraud.",
+    sosTitle: "Already paid?",
+    sosBody: 'Act fast. Call <a href="tel:1930">1930</a> now, then report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. Keep screenshots, the UTR number and the chat. Do not pay again.',
+    historyTitle: "Your recent checks", noHistory: "No saved checks yet.",
+    needLink: "Enter the shopping link first.", saved: "Saved to your history.", notSaved: "Login to save this check.",
+    offline: "Cannot reach the backend. Start it with: python backend\\app.py", registered: "Registered. Now press Login.",
+    verdict: { Low: ["Looks okay", "No strong warning signs. Still prefer cash on delivery."],
+               Medium: ["Be careful", "Some warning signs. Do not pay in advance."],
+               High: ["Do not pay", "This matches a known scam pattern. Stop and do not send money."] },
+    of: "of 100", site: "Website", seller: "Seller", chat: "Chat",
+    nodes: [
+      ["The ad", "Nothing odd found.", "Only an Instagram ad, no reviews or shop details."],
+      ["The website", "Link looks normal.", "Link risk score {s}/100."],
+      ["Moved to WhatsApp", "Normal checkout used.", "Checkout replaced by a WhatsApp chat, a common scam pattern."],
+      ["Pay first", "No advance demanded.", "Money demanded before delivery."],
+      ["Pay again", "No second payment asked.", "A second payment was demanded, a strong scam sign."],
+      ["Delivery excuses", "No delivery excuses found.", "Delays and excuses after payment."],
+    ],
+    items: [
+      ["redirected_to_whatsapp", "The link opened WhatsApp instead of a checkout"],
+      ["no_cash_on_delivery", "No cash on delivery"],
+      ["advance_payment_demanded", "They want payment before delivery"],
+      ["payment_to_personal_upi", "They asked me to pay a personal UPI / number"],
+      ["second_payment_demanded", "They asked for a second payment"],
+      ["no_address_or_gst_details", "No shop address or GST details"],
+      ["ad_only_on_instagram_no_reviews", "Only an Instagram ad, no reviews"],
+    ],
+        quickPh: "Paste a shopping link to get an instant risk score", quickBtn: "Check now",
+    contactLabel: "Seller WhatsApp number or UPI ID", optional: "(optional)",
+    commMedium: (n) => "This contact or link appeared in " + n + " other report" + (n>1?"s":"") + ". Be extra careful.",
+    commHigh: (n) => "This contact or link appeared in " + n + " other reports. Several people have already lost money to it.",
+    escTitle: "Stuck? Here is what to do next",
+    escDaysLine: (d) => "It has been " + d + " day" + (d==1?"":"s") + " since you saved this complaint.",
+    escStep1: "Day 0: Call 1930 and report at cybercrime.gov.in (you already have the PDF for this).",
+    escStep2: "Day 0-2: Tell your bank's nodal officer in writing. Most grievance emails are name@bankname.co.in; check your bank's website or passbook.",
+    escStep3: "After 30 days, or sooner if the bank's reply does not satisfy you: file with the RBI Ombudsman online at cms.rbi.org.in (free, must be done within 90 days of the bank's reply or of the 30-day deadline).",
+    escStep4: "Any time: call the National Consumer Helpline 1915, or file a case at e-jagriti.gov.in under the Consumer Protection Act (claims up to Rs 1 crore go to the District Consumer Commission).",
+    escDraftBtn: "Draft an email to my bank", escCopyBtn: "Copy email", escCopied: "Copied",
+    escDraftSubject: "Subject: Fraud dispute - please escalate to your Nodal Officer",
+    escDraftBody: (c) => "To the Nodal Officer,\n\nI am writing to escalate an unresolved cyber fraud complaint.\n\nName: " + c.victim_name + "\nAmount lost: Rs " + Number(c.amount).toLocaleString("en-IN") + "\nDate of payment: " + (c.payment_date || "-") + "\nUTR / transaction ID: " + (c.utr || "-") + "\nPayment app: " + (c.payment_app || "-") + "\ncybercrime.gov.in / 1930 reference: " + (c.portal_ref || "(add your acknowledgement number)") + "\n\nWhat happened:\n" + c.description + "\n\nI have not received a resolution. Please investigate and respond within RBI's prescribed timeline, failing which I will approach the RBI Ombudsman at cms.rbi.org.in.\n\nRegards,\n" + c.victim_name,
+    shareText: "I checked a shopping link on ScamTrace AI: {n}/100, {v}. Check before you pay.",
+    cTitle: "Prepare a complaint",
+    cIntro: "Fill in what happened. We prepare a complaint summary (PDF) you can attach when you report at cybercrime.gov.in and to your bank. We cannot file it for you: the portal only accepts reports from the victim.",
+    cName: "Your name", cUrl: "Website link", cContact: "Seller WhatsApp number or UPI ID", cAmount: "Total amount lost (INR)",
+    cDate: "Date of payment", cApp: "Payment app / bank", cUtr: "UTR / transaction ID", cDesc: "What happened",
+    cSave: "Save complaint and get PDF", cHow: "How to file it officially", cMine: "Your complaints",
+    cSteps: '<li>Call <a href="tel:1930">1930</a> right away and tell your bank at once.</li><li>Open <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a> and choose the financial fraud option (if you cannot find it, use "Report Other Cyber Crime"). Copy the details from your PDF.</li><li>Note the acknowledgement number the portal gives you and enter it below.</li><li>Tell your bank or payment app and ask them to raise a dispute.</li>',
+    cDownload: "Download PDF", cCopy: "Copy description", cCopied: "Copied", cStatus: "Status", cRef: "Portal acknowledgement no.", cUpdate: "Update",
+    cDone: "Saved. Reference: ", cNeed: "Name, link, amount and description are required.", cNone: "No complaints yet.",
+    cLoginFirst: "Login to prepare and track a complaint.", cDraft: "I found this shop through an Instagram advertisement. ",
+    statuses: { "Draft": "Draft", "Filed on cybercrime.gov.in": "Filed on cybercrime.gov.in", "Bank informed": "Bank informed", "Resolved": "Resolved" },
+    draft: ["Instagram ad with no reviews or shop details.", "The website link looked suspicious.", "The link moved me to WhatsApp instead of a checkout.", "The seller demanded payment before delivery.", "The seller demanded a second payment.", "After payment I only got delivery excuses."],
+  },
+  ta: {
+    login: "உள்நுழை", logout: "வெளியேறு", register: "பதிவு செய்", close: "மூடு", name: "பெயர்", password: "கடவுச்சொல் (குறைந்தது 6)",
+    loginTitle: "உள்நுழை / பதிவு செய்", loginHint: "உள்நுழைவு விருப்பம் தான். உங்கள் சோதனைகள் தனிப்பட்ட வரலாற்றில் சேமிக்கப்படும்.",
+    heroTitle: "இணைப்பையும் chat-ஐயும் போடுங்க. மோசடி எங்கே என்று பாருங்க.",
+    heroSub: "பெரும்பாலான ஆன்லைன் ஷாப்பிங் மோசடிகள் ஒரே ஆறு படிகளைத் தான் பின்பற்றும். பணம் அனுப்பும் முன், உங்கள் விற்பவர் எந்தப் படிகளை எடுத்திருக்கிறார் என்று காட்டுகிறோம்.",
+    formTitle: "உங்கள் சம்பவம்", linkLabel: "ஷாப்பிங் இணைப்பு", sellerLabel: "விற்பவர் என்ன செய்தார்?",
+    chatLabel: "WhatsApp chat", chatHint: "(ஒரு வரிக்கு ஒரு message)", chatPh: "COD illa, first pay pannunga",
+    privacy: "ஒட்டும் முன் தொலைபேசி எண், UPI ID-ஐ நீக்குங்கள்.",
+    check: "பணம் அனுப்பும் முன் சரிபார்", checking: "சரிபார்க்கிறது...", sample: "மாதிரி சம்பவத்தை பாருங்க",
+    journeyTitle: "மோசடி பயணம்", journeyHint: "சரிபார்த்ததும் ஒவ்வொரு படியும் ஒளிரும்.",
+    why: "ஏன் இந்த மதிப்பெண்", share: "WhatsApp-ல் எச்சரிக்கை பகிர்",
+    disclaimer: "இது ஒரு ஆபத்து மதிப்பீடு, ஆதாரம் அல்ல. நாங்கள் யாரையும் மோசடி செய்தவர் என்று குற்றம் சாட்டுவதில்லை.",
+    sosTitle: "ஏற்கனவே பணம் அனுப்பிட்டீங்களா?",
+    sosBody: 'உடனே செயல்படுங்க. <a href="tel:1930">1930</a>-க்கு அழையுங்க, பிறகு <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>-ல் புகார் கொடுங்க. Screenshots, UTR எண், chat-ஐ சேமித்து வைங்க. மறுபடி பணம் அனுப்பாதீங்க.',
+    historyTitle: "உங்கள் சமீபத்திய சோதனைகள்", noHistory: "சேமித்த சோதனைகள் இல்லை.",
+    needLink: "முதலில் ஷாப்பிங் இணைப்பை உள்ளிடுங்க.", saved: "உங்கள் வரலாற்றில் சேமிக்கப்பட்டது.", notSaved: "சேமிக்க உள்நுழையுங்க.",
+    offline: "Backend-ஐ அடைய முடியவில்லை. python backend\\app.py என்று இயக்குங்க.", registered: "பதிவு ஆச்சு. இப்போ உள்நுழையுங்க.",
+    verdict: { Low: ["பாதுகாப்பாக தெரிகிறது", "வலுவான எச்சரிக்கை இல்லை. இருந்தாலும் COD-ஐ தேர்வு செய்யுங்க."],
+               Medium: ["கவனம் தேவை", "சில எச்சரிக்கை அறிகுறிகள் இருக்கு. முன்பணம் கொடுக்காதீங்க."],
+               High: ["பணம் அனுப்பாதீங்க", "இது தெரிந்த மோசடி முறைக்கு ஒத்துப்போகிறது. நிறுத்துங்க, பணம் அனுப்பாதீங்க."] },
+    of: "/ 100", site: "இணையதளம்", seller: "விற்பவர்", chat: "Chat",
+    nodes: [
+      ["விளம்பரம்", "வித்தியாசமாக எதுவும் இல்லை.", "Instagram விளம்பரம் மட்டும், reviews அல்லது கடை விவரம் இல்லை."],
+      ["இணையதளம்", "இணைப்பு சாதாரணமாக தெரிகிறது.", "இணைப்பு ஆபத்து மதிப்பெண் {s}/100."],
+      ["WhatsApp-க்கு மாற்றம்", "சாதாரண checkout பயன்படுத்தப்பட்டது.", "Checkout-க்கு பதில் WhatsApp chat, இது பொதுவான மோசடி முறை."],
+      ["முதலில் பணம்", "முன்பணம் கேட்கவில்லை.", "டெலிவரிக்கு முன் பணம் கேட்கிறார்கள்."],
+      ["மறுபடி பணம்", "இரண்டாவது பணம் கேட்கவில்லை.", "இரண்டாவது முறை பணம் கேட்டார்கள், இது வலுவான மோசடி அறிகுறி."],
+      ["டெலிவரி சாக்குகள்", "டெலிவரி சாக்குகள் இல்லை.", "பணம் அனுப்பிய பிறகு தாமதம், சாக்குகள்."],
+    ],
+    items: [
+      ["redirected_to_whatsapp", "இணைப்பு checkout-க்கு பதில் WhatsApp-ஐ திறந்தது"],
+      ["no_cash_on_delivery", "COD இல்லை"],
+      ["advance_payment_demanded", "டெலிவரிக்கு முன் பணம் கேட்கிறார்கள்"],
+      ["payment_to_personal_upi", "தனிநபர் UPI / எண்ணுக்கு பணம் அனுப்பச் சொன்னார்கள்"],
+      ["second_payment_demanded", "இரண்டாவது முறை பணம் கேட்டார்கள்"],
+      ["no_address_or_gst_details", "கடை முகவரி / GST விவரம் இல்லை"],
+      ["ad_only_on_instagram_no_reviews", "Instagram விளம்பரம் மட்டும், reviews இல்லை"],
+    ],
+        quickPh: "ஷாப்பிங் இணைப்பை ஒட்டி உடனடி risk score பெறுங்க", quickBtn: "இப்போ சரிபார்",
+    contactLabel: "விற்பவரின் WhatsApp எண் அல்லது UPI ID", optional: "(விரும்பினால்)",
+    commMedium: (n) => "இந்த contact / link ஏற்கனவே " + n + " வேறு புகார்(கள்)-ல் வந்திருக்கிறது. கவனமா இருங்க.",
+    commHigh: (n) => "இந்த contact / link " + n + " வேறு புகார்களில் வந்திருக்கிறது. ஏற்கனவே பலர் பணம் இழந்திருக்கலாம்.",
+    escTitle: "பதில் இல்லையா? அடுத்து என்ன செய்யலாம்",
+    escDaysLine: (d) => "இந்த புகாரை சேமித்து " + d + " நாள்(கள்) ஆகிறது.",
+    escStep1: "நாள் 0: 1930-க்கு அழைத்து, cybercrime.gov.in-ல் புகார் செய்யுங்க (PDF ஏற்கனவே தயார்).",
+    escStep2: "நாள் 0-2: உங்கள் வங்கியின் Nodal Officer-க்கு எழுத்துப்பூர்வமாக தெரிவியுங்க. பெரும்பாலும் email பெயர்@bankname.co.in; வங்கியின் website அல்லது passbook-ல் பாருங்க.",
+    escStep3: "30 நாட்களுக்குப் பிறகு, அல்லது வங்கியின் பதில் திருப்திகரமாக இல்லாவிட்டால்: cms.rbi.org.in-ல் RBI Ombudsman-க்கு இலவசமாக புகார் செய்யுங்க (வங்கியின் பதில் அல்லது 30-நாள் காலக்கெடு முடிந்து 90 நாட்களுக்குள்).",
+    escStep4: "எப்போது வேண்டுமானாலும்: National Consumer Helpline 1915-க்கு அழையுங்க, அல்லது e-jagriti.gov.in-ல் Consumer Protection Act-ன் கீழ் வழக்கு போடுங்க (₹1 கோடி வரை District Consumer Commission பார்க்கும்).",
+    escDraftBtn: "வங்கிக்கு email வரைவு செய்", escCopyBtn: "Email நகலெடு", escCopied: "நகலெடுக்கப்பட்டது",
+    escDraftSubject: "பொருள்: மோசடி புகார் - Nodal Officer-க்கு அனுப்பவும்",
+    escDraftBody: (c) => "Nodal Officer அவர்களுக்கு,\n\nதீர்க்கப்படாத ஒரு cyber fraud புகாரை escalate செய்ய இந்த email எழுதுகிறேன்.\n\nபெயர்: " + c.victim_name + "\nஇழந்த தொகை: ₹" + Number(c.amount).toLocaleString("en-IN") + "\nபணம் அனுப்பிய தேதி: " + (c.payment_date || "-") + "\nUTR / பரிவர்த்தனை ID: " + (c.utr || "-") + "\nPayment app: " + (c.payment_app || "-") + "\ncybercrime.gov.in / 1930 reference: " + (c.portal_ref || "(acknowledgement எண்ணை சேருங்க)") + "\n\nஎன்ன நடந்தது:\n" + c.description + "\n\nஎனக்கு இன்னும் தீர்வு கிடைக்கவில்லை. தயவுசெய்து விசாரித்து, RBI-ஓட காலக்கெடுக்குள் பதில் தாருங்க, இல்லாவிட்டால் நான் cms.rbi.org.in-ல் RBI Ombudsman-ஐ அணுகுவேன்.\n\nநன்றி,\n" + c.victim_name,
+    shareText: "ScamTrace AI-ல் ஒரு ஷாப்பிங் இணைப்பை சரிபார்த்தேன்: {n}/100, {v}. பணம் அனுப்பும் முன் சரிபாருங்க.",
+    cTitle: "புகார் தயார் செய்",
+    cIntro: "என்ன நடந்தது என்று நிரப்புங்க. cybercrime.gov.in-ல் புகார் கொடுக்கும்போதும் வங்கியிடமும் இணைக்க ஒரு புகார் சுருக்கம் (PDF) தயாரிக்கிறோம். எங்களால் உங்களுக்காக புகார் பதிவு செய்ய முடியாது: பாதிக்கப்பட்டவர் தான் portal-ல் புகார் செய்ய முடியும்.",
+    cName: "உங்கள் பெயர்", cUrl: "இணையதள இணைப்பு", cContact: "விற்பவரின் WhatsApp எண் அல்லது UPI ID", cAmount: "இழந்த மொத்த தொகை (₹)",
+    cDate: "பணம் அனுப்பிய தேதி", cApp: "Payment app / வங்கி", cUtr: "UTR / பரிவர்த்தனை ID", cDesc: "என்ன நடந்தது",
+    cSave: "புகாரை சேமித்து PDF பெறு", cHow: "அதிகாரப்பூர்வமாக எப்படி புகார் செய்வது", cMine: "உங்கள் புகார்கள்",
+    cSteps: '<li>உடனே <a href="tel:1930">1930</a>-க்கு அழையுங்க, வங்கிக்கும் உடனே தெரிவியுங்க.</li><li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a> திறந்து நிதி மோசடிக்கான விருப்பத்தை தேர்ந்தெடுங்க (கிடைக்கவில்லை என்றால் "Report Other Cyber Crime"). உங்கள் PDF-ல் உள்ள விவரங்களை நகலெடுங்க.</li><li>Portal தரும் acknowledgement எண்ணை கீழே உள்ளிடுங்க.</li><li>வங்கி அல்லது payment app-க்கு தெரிவித்து dispute போடச் சொல்லுங்க.</li>',
+    cDownload: "PDF பதிவிறக்கு", cCopy: "விவரத்தை நகலெடு", cCopied: "நகலெடுக்கப்பட்டது", cStatus: "நிலை", cRef: "Portal acknowledgement எண்", cUpdate: "புதுப்பி",
+    cDone: "சேமிக்கப்பட்டது. குறிப்பு எண்: ", cNeed: "பெயர், இணைப்பு, தொகை, விவரம் தேவை.", cNone: "புகார்கள் இல்லை.",
+    cLoginFirst: "புகார் தயார் செய்ய உள்நுழையுங்க.", cDraft: "இந்த கடையை Instagram விளம்பரம் மூலம் கண்டேன். ",
+    statuses: { "Draft": "வரைவு", "Filed on cybercrime.gov.in": "cybercrime.gov.in-ல் பதிவு", "Bank informed": "வங்கிக்கு தெரிவித்தாச்சு", "Resolved": "தீர்ந்தது" },
+    draft: ["Instagram விளம்பரம், reviews அல்லது கடை விவரம் இல்லை.", "இணையதள இணைப்பு சந்தேகமாக இருந்தது.", "Checkout-க்கு பதில் WhatsApp-க்கு மாற்றினார்கள்.", "டெலிவரிக்கு முன் பணம் கேட்டார்கள்.", "இரண்டாவது முறை பணம் கேட்டார்கள்.", "பணம் அனுப்பிய பிறகு டெலிவரி சாக்குகள் மட்டும் கிடைத்தன."],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lv = (l) => (l || "").split(" ")[0];
+const tr = () => T[lang];
+
+function applyLang() {
+  document.documentElement.lang = lang === "ta" ? "ta" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = tr()[el.dataset.i18n] ?? el.textContent; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = tr()[el.dataset.i18nPh]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = tr()[el.dataset.i18nHtml]; });
+  $("langBtn").textContent = lang === "en" ? "தமிழ்" : "English";
+  $("authBtn").textContent = token ? tr().logout : tr().login;
+  renderChecks();
+  renderJourney(last);
+  if (last) renderVerdict(last);
+  if (token) loadHistory();
+  showComplaintCard();
+}
+
+function renderChecks() {
+  const ticked = new Set([...document.querySelectorAll("#checks input:checked")].map(c => c.dataset.key));
+  $("checks").innerHTML = tr().items.map(([k, label]) =>
+    `<label><input type="checkbox" data-key="${k}" ${ticked.has(k) ? "checked" : ""}><span>${esc(label)}</span></label>`).join("");
+}
+
+/* decide each journey node's state from the API result + what the user ticked */
+function nodeStates(r, seller) {
+  const stages = new Set((r.chat ? r.chat.stages : []).map(s => s[1]));
+  const urlScore = r.url.risk_score;
+  const st = [];
+  st.push(seller.ad_only_on_instagram_no_reviews ? "warn" : "ok");
+  st.push(urlScore >= 70 ? "danger" : urlScore >= 35 ? "warn" : "ok");
+  st.push(seller.redirected_to_whatsapp ? (seller.advance_payment_demanded ? "danger" : "warn") : "ok");
+  const adv = seller.advance_payment_demanded || stages.has("advance_payment");
+  st.push(adv ? "danger" : (seller.no_cash_on_delivery || seller.payment_to_personal_upi) ? "warn" : "ok");
+  st.push(seller.second_payment_demanded || stages.has("second_payment") ? "danger" : "ok");
+  st.push(stages.has("no_delivery_excuse") ? "danger" : "ok");
+  return st;
+}
+
+function renderJourney(r) {
+  const nodes = tr().nodes;
+  const states = r ? r.states : null;
+  $("journey").className = "journey";
+  $("journey").innerHTML = nodes.map(([title, okTxt, badTxt], i) => {
+    const s = states ? states[i] : "idle";
+    const txt = !states ? "" : s === "ok" ? okTxt : badTxt.replace("{s}", r.url.risk_score);
+    const mark = s === "ok" ? "✓" : s === "warn" ? "!" : s === "danger" ? "✕" : (i + 1);
+    return `<li class="node ${s}" style="--i:${i}"><div class="dot" aria-hidden="true">${mark}</div><div><h3>${esc(title)}</h3><p>${esc(txt)}</p></div></li>`;
+  }).join("");
+  $("journeyHint").hidden = !!states;
+}
+
+function renderVerdict(r) {
+  const f = r.final, v = tr().verdict[lv(f.final_level)] || ["", ""];
+  $("verdict").hidden = false;
+  $("verdict").className = "verdict " + lv(f.final_level);
+  $("verdict").innerHTML = `<div class="score">${f.final_score}<small> ${esc(tr().of)}</small></div><div class="head">${esc(v[0])}</div><div class="sub">${esc(v[1])}</div>`;
+  const chatTxt = r.chat ? r.chat.scam_chat_score : "-";
+  $("mini").innerHTML = `<span>${esc(tr().site)} ${r.url.risk_score}</span><span>${esc(tr().seller)} ${r.seller.seller_score}</span><span>${esc(tr().chat)} ${chatTxt}</span>`;
+  const reasons = (r.url.reasons || []).slice();
+  $("whyWrap").hidden = !reasons.length;
+  $("why").innerHTML = reasons.map(x => `<li>${esc(x)}</li>`).join("");
+  $("shareRow").hidden = false;
+  $("savedNote").textContent = r.saved ? tr().saved : tr().notSaved;
+
+  const comm = r.community || { domain_reports: 0, contact_reports: 0 };
+  const n = Math.max(comm.domain_reports || 0, comm.contact_reports || 0);
+  const box = $("community");
+  if (n > 0) {
+    box.hidden = false;
+    box.className = "community" + (n >= 3 ? " high" : "");
+    box.textContent = "\u26A0 " + (n >= 3 ? tr().commHigh(n) : tr().commMedium(n));
+  } else { box.hidden = true; }
+}
+
+async function api(method, path, body) {
+  const headers = { "Content-Type": "application/json" };
+  if (token) headers["Authorization"] = "Bearer " + token;
+  let res;
+  try { res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined }); }
+  catch (e) { throw new Error(tr().offline); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ("Request failed (" + res.status + ")"));
+  return data;
+}
+
+$("btnCheck").onclick = async () => {
+  $("checkMsg").textContent = "";
+  const url = $("url").value.trim();
+  if (!url) { $("checkMsg").textContent = tr().needLink; return; }
+  const seller = {};
+  document.querySelectorAll("#checks input").forEach(c => { if (c.checked) seller[c.dataset.key] = true; });
+  const chat = $("chat").value.split("\n").map(s => s.trim()).filter(Boolean);
+  $("btnCheck").disabled = true; $("btnCheck").textContent = tr().checking;
+  try {
+    const r = await api("POST", "/api/full-check", { url, seller_answers: seller, chat, seller_contact: $("contact").value.trim() });
+    r.states = nodeStates(r, seller);
+    last = r;
+    renderVerdict(r); renderJourney(r);
+    $("cUrl").value = url; if (!$("cDesc").value) $("cDesc").value = draftFromLast();
+    $("journey").classList.add("play");
+    $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (token) loadHistory();
+  } catch (e) { $("checkMsg").textContent = e.message; }
+  $("btnCheck").disabled = false; $("btnCheck").textContent = tr().check;
+};
+
+$("quickForm").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const v = $("quickUrl").value.trim();
+  if (!v) return;
+  $("url").value = v;
+  document.getElementById("formTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("btnCheck").click();
+});
+
+$("btnSample").onclick = () => {
+  $("url").value = "http://free-gift-win-offer.top/login";
+  document.querySelectorAll("#checks input").forEach(c => c.checked = true);
+  $("chat").value = "COD illa, first pay pannunga\nCourier issue, wait pannunga\nThirumba pay panna thaan anupuvom";
+};
+
+$("btnShare").onclick = () => {
+  if (!last) return;
+  const v = tr().verdict[lv(last.final.final_level)][0];
+  const text = tr().shareText.replace("{n}", last.final.final_score).replace("{v}", v);
+  if (navigator.share) navigator.share({ text }).catch(() => {});
+  else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+};
+
+/* auth */
+$("authBtn").onclick = () => { if (token) logout(); else { $("authMsg").textContent = ""; $("authDlg").showModal(); } };
+$("btnClose").onclick = () => $("authDlg").close();
+$("btnRegister").onclick = async () => {
+  $("authMsg").style.color = "var(--chili)"; $("authMsg").textContent = "";
+  try {
+    await api("POST", "/api/register", { name: $("name").value, email: $("email").value, password: $("password").value });
+    $("authMsg").style.color = "var(--jade)"; $("authMsg").textContent = tr().registered;
+  } catch (e) { $("authMsg").textContent = e.message; }
+};
+$("btnLogin").onclick = async () => {
+  $("authMsg").style.color = "var(--chili)"; $("authMsg").textContent = "";
+  try {
+    const d = await api("POST", "/api/login", { email: $("email").value, password: $("password").value });
+    token = d.token; userName = d.name;
+    try { localStorage.setItem("st_token", token); localStorage.setItem("st_name", userName); } catch (e) {}
+    $("authDlg").close(); applyLang();
+  } catch (e) { $("authMsg").textContent = e.message; }
+};
+function logout() {
+  token = null; userName = "";
+  try { localStorage.removeItem("st_token"); localStorage.removeItem("st_name"); } catch (e) {}
+  $("historyCard").hidden = true; $("complaintCard").hidden = true; applyLang();
+}
+
+async function loadHistory() {
+  try {
+    const rows = await api("GET", "/api/history");
+    $("historyCard").hidden = false;
+    $("historyBody").innerHTML = rows.length
+      ? `<div style="overflow-x:auto"><table><tbody>` + rows.map(r =>
+          `<tr><td>${esc(r.created_at)}</td><td class="url" title="${esc(r.url)}">${esc(r.url)}</td><td>${r.final_score}</td><td class="${lv(r.final_level)}-t">${esc(r.final_level)}</td></tr>`).join("") + `</tbody></table></div>`
+      : `<div class="empty">${esc(tr().noHistory)}</div>`;
+  } catch (e) { if (/login required/i.test(e.message)) logout(); }
+}
+
+/* ---------- complaints ---------- */
+function showComplaintCard() {
+  $("complaintCard").hidden = !token;
+  if (!token) return;
+  if (!$("cName").value) $("cName").value = userName;
+  loadComplaints();
+}
+
+function draftFromLast() {
+  if (!last) return "";
+  const d = tr().draft, st = last.states;
+  const lines = [];
+  if (st[0] !== "ok") lines.push(d[0]);
+  if (st[1] !== "ok") lines.push(d[1]);
+  if (st[2] !== "ok") lines.push(d[2]);
+  if (st[3] === "danger") lines.push(d[3]);
+  if (st[4] === "danger") lines.push(d[4]);
+  if (st[5] === "danger") lines.push(d[5]);
+  return lines.length ? tr().cDraft + lines.join(" ") : "";
+}
+
+$("btnComplaint").onclick = async () => {
+  $("cMsg").className = "msg"; $("cMsg").textContent = "";
+  const body = {
+    victim_name: $("cName").value, website_url: $("cUrl").value, seller_contact: $("cContact").value,
+    amount: $("cAmount").value, payment_date: $("cDate").value, payment_app: $("cApp").value,
+    utr: $("cUtr").value, description: $("cDesc").value,
+  };
+  if (!body.victim_name.trim() || !body.website_url.trim() || body.amount === "" || !body.description.trim()) {
+    $("cMsg").textContent = tr().cNeed; return;
+  }
+  try {
+    const c = await api("POST", "/api/complaints", body);
+    $("cMsg").className = "msg okmsg"; $("cMsg").textContent = tr().cDone + c.reference;
+    downloadPdf(c);
+    loadComplaints();
+  } catch (e) { $("cMsg").textContent = e.message; }
+};
+
+async function downloadPdf(c) {
+  try {
+    const res = await fetch(API + "/api/complaints/" + c.id + "/pdf", { headers: { Authorization: "Bearer " + token } });
+    if (!res.ok) throw new Error("PDF failed");
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url; a.download = "complaint_" + c.reference + ".pdf";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (e) { $("cMsg").className = "msg"; $("cMsg").textContent = e.message; }
+}
+
+function daysSince(dateStr) {
+  const then = new Date(dateStr.replace(" ", "T") + "Z");
+  return Math.max(0, Math.floor((Date.now() - then.getTime()) / 86400000));
+}
+
+function renderEscalation(rows) {
+  const wrap = $("escWrap");
+  if (!rows.length) { wrap.innerHTML = ""; return; }
+  const c = rows[0]; // most recent complaint
+  const d = daysSince(c.created_at);
+  wrap.innerHTML = `
+    <div class="esc">
+      <h2 style="font-size:19px">${esc(tr().escTitle)}<span class="badge">${esc(c.reference)}</span></h2>
+      <p class="hint">${esc(tr().escDaysLine(d))}</p>
+      <ul>
+        <li>${esc(tr().escStep1)}</li>
+        <li>${esc(tr().escStep2)}</li>
+        <li>${esc(tr().escStep3)}</li>
+        <li>${esc(tr().escStep4)}</li>
+      </ul>
+      <button class="btn sm ghost" id="btnDraftEmail" type="button">${esc(tr().escDraftBtn)}</button>
+      <div id="draftBox" hidden style="margin-top:10px">
+        <textarea id="draftText" readonly style="min-height:200px"></textarea>
+        <button class="btn sm" id="btnCopyDraft" type="button" style="margin-top:8px">${esc(tr().escCopyBtn)}</button>
+      </div>
+    </div>`;
+  $("btnDraftEmail").onclick = () => {
+    $("draftBox").hidden = false;
+    $("draftText").value = tr().escDraftSubject + "\n\n" + tr().escDraftBody(c);
+  };
+  $("btnCopyDraft").onclick = async () => {
+    try { await navigator.clipboard.writeText($("draftText").value); $("btnCopyDraft").textContent = tr().escCopied; }
+    catch (e) {}
+  };
+}
+
+async function loadComplaints() {
+  try {
+    const rows = await api("GET", "/api/complaints");
+    window._complaints = rows;
+    renderEscalation(rows);
+    $("cList").innerHTML = rows.length ? rows.map(c => `
+      <div class="cmp">
+        <div class="top"><span>${esc(c.reference)}</span><span>₹${Number(c.amount).toLocaleString("en-IN")}</span></div>
+        <div class="hint">${esc(c.website_url)}</div>
+        <div class="ctl">
+          <select data-id="${c.id}" class="stSel" aria-label="${esc(tr().cStatus)}">${Object.entries(tr().statuses).map(([k, v]) => `<option value="${esc(k)}" ${k === c.status ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
+          <input type="text" data-id="${c.id}" class="refIn" placeholder="${esc(tr().cRef)}" value="${esc(c.portal_ref || "")}" aria-label="${esc(tr().cRef)}">
+          <button class="btn sm" data-act="upd" data-id="${c.id}">${esc(tr().cUpdate)}</button>
+        </div>
+        <div class="ctl">
+          <button class="btn sm ghost" data-act="pdf" data-id="${c.id}">${esc(tr().cDownload)}</button>
+          <button class="btn sm ghost" data-act="copy" data-id="${c.id}">${esc(tr().cCopy)}</button>
+        </div>
+      </div>`).join("") : `<div class="empty">${esc(tr().cNone)}</div>`;
+  } catch (e) { if (/login required/i.test(e.message)) logout(); }
+}
+
+$("cList").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button[data-act]"); if (!b) return;
+  const c = (window._complaints || []).find(x => x.id == b.dataset.id); if (!c) return;
+  if (b.dataset.act === "pdf") downloadPdf(c);
+  if (b.dataset.act === "copy") {
+    try { await navigator.clipboard.writeText(c.description); b.textContent = tr().cCopied; setTimeout(() => b.textContent = tr().cCopy, 1500); } catch (e) {}
+  }
+  if (b.dataset.act === "upd") {
+    const box = b.closest(".cmp");
+    try {
+      await api("PATCH", "/api/complaints/" + c.id, { status: box.querySelector(".stSel").value, portal_ref: box.querySelector(".refIn").value });
+      loadComplaints();
+    } catch (e) { $("cMsg").textContent = e.message; }
+  }
+});
+
+$("langBtn").onclick = () => {
+  lang = lang === "en" ? "ta" : "en";
+  try { localStorage.setItem("st_lang", lang); } catch (e) {}
+  applyLang();
+};
+
+applyLang();
+</script>
+</body>
+</html>
